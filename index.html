@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendataan Grup WA Kelas 1 - MIS Al Ikhlas</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef2f5;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #1b5e20;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin: 0;
+            color: #1b5e20;
+            font-size: 22px;
+            text-transform: uppercase;
+        }
+
+        .header p {
+            margin: 5px 0 0 0;
+            color: #555;
+            font-size: 14px;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        input[type="text"]:focus, select:focus {
+            outline: none;
+            border-color: #2e7d32;
+            box-shadow: 0 0 5px rgba(46, 125, 50, 0.3);
+        }
+
+        button {
+            width: 100%;
+            background-color: #2e7d32;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #1b5e20;
+        }
+
+        /* Tabel Rekap */
+        .rekap-section {
+            margin-top: 35px;
+        }
+
+        .rekap-section h2 {
+            font-size: 18px;
+            color: #1b5e20;
+            border-left: 4px solid #2e7d32;
+            padding-left: 10px;
+            margin-bottom: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        th {
+            background-color: #e8f5e9;
+            color: #1b5e20;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        /* Status Badges */
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 12px;
+            color: white;
+            display: inline-block;
+        }
+
+        .badge-sudah { background-color: #2e7d32; } /* Hijau */
+        .badge-belum { background-color: #d32f2f; } /* Merah */
+
+        .empty-row {
+            text-align: center;
+            color: #888;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+        <h1>MIS AL IKHLAS</h1>
+        <p>Pendataan Status Keanggotaan Grup Whatsapp (Khusus Siswa Baru / Kelas 1)</p>
+    </div>
+
+    <!-- Form Isian Orang Tua -->
+    <form id="formGrup">
+        <div class="form-group">
+            <label for="namaSiswa">Nama Lengkap Anak (Siswa Baru):</label>
+            <input type="text" id="namaSiswa" placeholder="Contoh: Ahmad Rizky" required>
+        </div>
+
+        <div class="form-group">
+            <label for="namaOrtu">Nama Orang Tua / Wali:</label>
+            <input type="text" id="namaOrtu" placeholder="Contoh: Bpk. Hendra" required>
+        </div>
+
+        <div class="form-group">
+            <label for="kelasSiswa">Pilih Kelas:</label>
+            <select id="kelasSiswa" required>
+                <option value="">-- Pilih Kelas --</option>
+                <option value="Kelas 1A">Kelas 1A</option>
+                <option value="Kelas 1B">Kelas 1B</option>
+                <option value="Kelas 1C">Kelas 1C</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="statusGrup">Apakah Orang Tua Sudah Masuk Grup WA Kelas?</label>
+            <select id="statusGrup" required>
+                <option value="">-- Pilih Status --</option>
+                <option value="Sudah Masuk">Sudah Masuk Grup</option>
+                <option value="Belum Masuk">Belum Masuk Grup (Mohon Dimasukkan)</option>
+            </select>
+        </div>
+
+        <button type="submit">Kirim Konfirmasi</button>
+    </form>
+
+    <hr style="margin-top: 30px; border: 0; border-top: 1px solid #eee;">
+
+    <!-- Tabel Hasil Isian Orang Tua -->
+    <div class="rekap-section">
+        <h2>Daftar Konfirmasi Orang Tua Siswa Kelas 1</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 5%;">No</th>
+                    <th style="width: 25%;">Nama Siswa</th>
+                    <th style="width: 25%;">Nama Orang Tua</th>
+                    <th style="width: 15%;">Kelas</th>
+                    <th style="width: 30%;">Status Grup WA</th>
+                </tr>
+            </thead>
+            <tbody id="tabelRekap">
+                <tr id="rowKosong">
+                    <td colspan="5" class="empty-row">Belum ada data konfirmasi dari orang tua.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    let nomor = 1;
+
+    document.getElementById('formGrup').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Ambil Data dari Form
+        const namaSiswa = document.getElementById('namaSiswa').value;
+        const namaOrtu = document.getElementById('namaOrtu').value;
+        const kelas = document.getElementById('kelasSiswa').value;
+        const status = document.getElementById('statusGrup').value;
+
+        // Hapus baris kosong default
+        const rowKosong = document.getElementById('rowKosong');
+        if (rowKosong) {
+            rowKosong.remove();
+        }
+
+        // Tentukan warna label berdasarkan jawaban
+        let badgeClass = (status === 'Sudah Masuk') ? 'badge-sudah' : 'badge-belum';
+
+        // Masukkan data baru ke tabel
+        const tabel = document.getElementById('tabelRekap');
+        const rowBaru = document.createElement('tr');
+
+        rowBaru.innerHTML = `
+            <td>${nomor++}</td>
+            <td><strong>${namaSiswa}</strong></td>
+            <td>${namaOrtu}</td>
+            <td>${kelas}</td>
+            <td><span class="badge ${badgeClass}">${status}</span></td>
+        `;
+
+        tabel.appendChild(rowBaru);
+
+        // Reset form setelah kirim
+        document.getElementById('formGrup').reset();
+        alert('Data konfirmasi berhasil dikirim!');
+    });
+</script>
+
+</body>
+</html>
